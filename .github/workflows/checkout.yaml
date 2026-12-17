@@ -12,14 +12,14 @@ jobs:
       - name: push container image
         uses: docker/login-action@v4
         with:
-          username: ${{ vars.DOCKERHUB_USERNAME }}
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
       - name: docker push 
         uses: docker/build-push-action@v7
         with:
           context: .
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/wedding-website:v${{github.run_number}}.0.0
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/wedding-website:v${{github.run_number}}.0.0
 
        
     
