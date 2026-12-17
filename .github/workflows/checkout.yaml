@@ -7,7 +7,7 @@ jobs:
       - name: code from github
         uses: actions/checkout@v7
       - name: build docker image 
-        run: docker build -t Wedding-website:V${github.run_number}
+        run: docker build -t Wedding-website:V${{github.run_number}}.0.0
 
   
 
