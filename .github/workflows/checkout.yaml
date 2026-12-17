@@ -6,8 +6,17 @@ jobs:
     steps:
       - name: code from github
         uses: actions/checkout@v7
+
       - name: build docker image 
         run: docker build -t wedding-website:v${{github.run_number}}.0.0 .
+      - name: push container image
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ vars.DOCKERHUB_PASSWORD }}
+          
+       
+    
 
   
 
