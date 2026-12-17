@@ -13,8 +13,14 @@ jobs:
         uses: docker/login-action@v4
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
-          password: ${{ vars.DOCKERHUB_PASSWORD }}
-          
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
+      - name: docker push 
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ var.DOCKER_USERNAME }}/wedding-website:v${{github.run_number}}.0.0
+
        
     
 
