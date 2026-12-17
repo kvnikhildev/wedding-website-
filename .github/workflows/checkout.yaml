@@ -19,7 +19,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ var.DOCKER_USERNAME }}/wedding-website:v${{github.run_number}}.0.0
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/wedding-website:v${{github.run_number}}.0.0
 
        
     
