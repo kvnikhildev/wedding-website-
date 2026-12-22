@@ -1,8 +1,13 @@
 FROM nginx:stable-trixie-perl
 
-WORKDIR /app
+WORKDIR /usr/share/nginx/html
 
-COPY . /var/www/html/
+# Copy only required frontend assets
+COPY index.html ./
+COPY css/ ./css/
+COPY fonts/ ./fonts/
+COPY images/ ./images/
+COPY js/ ./js/
 
 EXPOSE 80
 
