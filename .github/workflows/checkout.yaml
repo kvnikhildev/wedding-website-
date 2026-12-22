@@ -8,7 +8,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: build docker image 
-        run: docker build -t wedding-website:v${{github.run_number}}.0.0 .
+        run: docker build -t wedding-website:$${{ github.sha }} .
       - name: push container image
         uses: docker/login-action@v4
         with:
@@ -19,7 +19,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/wedding-website:v${{github.run_number}}.0.0
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/wedding-website:$${{ github.sha }}
 
        
     

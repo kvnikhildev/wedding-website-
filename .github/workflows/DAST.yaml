@@ -16,7 +16,7 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: docker-run
-        run: docker run -d --name wedding-container wedding-website:v${{github.run_number}}.0.0 
+        run: docker run -d --name wedding-container wedding-website:${{ github.event.workflow_run.head_sha }}
 
 
 
