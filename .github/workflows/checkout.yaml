@@ -1,8 +1,8 @@
-name: Wedding-website
+name: Docker-build
 on: push
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: code from github
         uses: actions/checkout@v7

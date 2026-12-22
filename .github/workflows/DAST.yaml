@@ -1,0 +1,24 @@
+name: DAST-Testing
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  checkout:
+    runs-on: self-hosted
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+  Docker:
+    runs-on: self-hosted
+    steps:
+      - name: docker-run
+        run: docker run -d --name wedding-container wedding-website:v${{github.run_number}}.0.0 
+
+
+
+
+
