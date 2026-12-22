@@ -1,4 +1,9 @@
-Dockerfile
+# Environment variables and secrets
 .env
+.env.*
+
 # GitHub Actions self-hosted runner
 actions-runner/
+
+# Git metadata
+.git/
