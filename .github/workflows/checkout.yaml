@@ -1,30 +1,27 @@
 name: Docker-build
-on: push
+
+on:
+  push:
+    branches:
+      - main
+
 jobs:
   build:
     runs-on: self-hosted
-    steps:
-      - name: code from github
-        uses: actions/checkout@v7
 
-      - name: build docker image 
-        run: docker build -t wedding-website:${{ github.sha }} .
-      - name: push container image
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
         uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_PASSWORD }}
-      - name: docker push 
-        uses: docker/build-push-action@v7
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/wedding-website:${{ github.sha }}
-
-       
-    
-
-  
-
-
-
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/wedding-website:v${{ github.run_number }}.0.0
