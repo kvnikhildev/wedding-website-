@@ -34,7 +34,7 @@ jobs:
             if curl -fsS http://localhost:80 then
              brake
             fi
-            done
+          done
           sleep 2 
       - name: RUN-OWASP
         run: |
