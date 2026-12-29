@@ -24,6 +24,7 @@ jobs:
 
       - name: run-image
         run: | 
+          docker rm wedding-container \
           docker run -d \
           --name wedding-container \
           -p 80:80 \
