@@ -31,11 +31,12 @@ jobs:
       - name: wait for website
         run: |
           for i in {1..30}; do
-            if curl -fsS http://localhost:80 then
-             brake
+            if curl -fsS http://localhost:80; then
+             break
             fi
+            sleep2
           done
-          sleep 2 
+          
       - name: RUN-OWASP
         run: |
           mkdir -p reports
