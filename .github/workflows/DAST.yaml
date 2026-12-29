@@ -6,6 +6,7 @@ on:
     types:
       - completed
 
+
 jobs:
   dast:
     if: ${{ github.event.workflow_run.conclusion == 'sucess' }}
@@ -46,4 +47,4 @@ jobs:
           -t http://localhost:80 \
           -r testreport.html
 
-
+   
